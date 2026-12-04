@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimLab3D — Nakładki na pedały MOZA SR-P Lite (TPU 95A) | R3 & R5</title>
+    <meta name="description" content="Elastyczne nakładki TPU 95A na pedały MOZA SR-P Lite (R3 / R5). Montaż jak case na telefon bez narzędzi. 4 wzory bieżnika: Honeycomb, Tire, Race Triangle, Motorsport GT.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Chakra Petch (Motorsport Headings) + Inter (Body) + JetBrains Mono (Telemetry) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Konfiguracja Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090B0E',
+                        carbon: '#11141B',
+                        carbonLight: '#171C26',
+                        borderTech: '#1F242D',
+                        racingOrange: '#FF5500',
+                        racingAmber: '#FF7700',
+                        telemetryCyan: '#00E5FF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Głębokie tło i motorsportowa estetyka */
+        body {
+            background-color: #090B0E;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Subtelne geometryczne tło Honeycomb w sekcji Hero */
+        .honeycomb-bg {
+            background-color: #090B0E;
+            background-image:
+                radial-gradient(circle at 78% 28%, rgba(255, 85, 0, 0.16) 0%, transparent 48%),
+                radial-gradient(circle at 18% 75%, rgba(0, 229, 255, 0.05) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%231F242D' stroke-opacity='0.75' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%231F242D' stroke-opacity='0.45' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        /* Sticky glassmorphism navigation */
+        .glass-nav {
+            background: rgba(9, 11, 14, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(31, 36, 45, 0.95);
+        }
+
+        /* Efekty hover i aktywnego wyboru kart */
+        .card-glow {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-glow:hover {
+            border-color: rgba(255, 85, 0, 0.55);
+            box-shadow: 0 12px 32px -10px rgba(255, 85, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        .card-selected {
+            border-color: #FF5500 !important;
+            background: linear-gradient(180deg, rgba(255, 85, 0, 0.11) 0%, rgba(17, 20, 27, 1) 100%) !important;
+            box-shadow: 0 0 28px rgba(255, 85, 0, 0.22);
+        }
+
+        /* Własny pasek przewijania */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090B0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F242D;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF5500;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-racingOrange selection:text-white">
+
+    <!--
+    =====================================================================================
+    INSTRUKCJA INTEGRACJI ZDJĘĆ NA GITHUB PAGES:
+    Utwórz w swoim repozytorium folder `images/` obok pliku `index.html` i wrzuć do niego
+    7 dostarczonych plików pod poniższymi nazwami:
+      1. images/hero-pedals.jpg      -> Pedały MOZA SR-P Lite z założonymi nakładkami Honeycomb
+      2. images/detail-bottom.jpg    -> Dwie nakładki obok siebie (spód z kołnierzem + góra PEI)
+      3. images/honeycomb.jpg        -> Zdjęcie wzoru Honeycomb
+      4. images/tire.jpg             -> Zdjęcie wzoru Tire
+      5. images/race-triangle.jpg    -> Zdjęcie wzoru Race Triangle
+      6. images/motorsport-gt.jpg    -> Zdjęcie wzoru Motorsport GT
+      7. images/all-patterns.jpg     -> Grafika porównawcza 4w1 z logo SIMLAB3D
+    =====================================================================================
+    -->
+
+    <!-- ==================== 1. NAWIGACJA (STICKY GLASSMORPHISM) ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo SimLab3D -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-racingOrange to-racingAmber flex items-center justify-center shadow-lg shadow-racingOrange/25 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                        <line x1="12" y1="22" x2="12" y2="12"></line>
+                        <polyline points="21 7 12 12 3 7"></polyline>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-wider text-white leading-none uppercase">
+                        SIMLAB<span class="text-racingOrange">3D</span>
+                    </span>
+                    <span class="font-mono text-[10px] text-gray-400 tracking-widest uppercase">simlab3d.pl</span>
+                </div>
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+                <a href="#zalety" class="hover:text-white transition-colors">Zalety</a>
+                <a href="#wzory" class="hover:text-white transition-colors">Wzory bieżnika</a>
+                <a href="#konfigurator" class="hover:text-white transition-colors">Konfigurator & Cena</a>
+                <a href="#kompatybilnosc" class="hover:text-white transition-colors">Kompatybilność</a>
+                <a href="#rd" class="hover:text-white transition-colors">Wkrótce (R&D)</a>
+            </nav>
+
+            <!-- Przycisk CTA -->
+            <div class="flex items-center gap-3">
+                <a href="#konfigurator" class="bg-racingOrange hover:bg-racingAmber text-white font-display font-bold uppercase tracking-wide text-xs sm:text-sm px-4 py-2.5 rounded-lg transition-all shadow-lg shadow-racingOrange/25 active:scale-95">
+                    Kup teraz
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 honeycomb-bg border-b border-borderTech">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Lewa kolumna: Nagłówki i przyciski akcji -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-carbon border border-borderTech text-xs font-mono text-racingOrange">
+                        <span class="w-2 h-2 rounded-full bg-racingOrange animate-pulse"></span>
+                        TPU 95A • MOZA R3 / R5 SR-P LITE
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[56px] text-white leading-[1.05] tracking-tight uppercase">
+                        Pełna kontrola i komfort <span class="text-transparent bg-clip-text bg-gradient-to-r from-racingOrange to-amber-400">pod stopą.</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                        Antypoślizgowe nakładki z elastycznego elastomeru <strong class="text-white font-semibold">TPU 95A</strong> zaprojektowane specjalnie na pedały <strong class="text-white font-semibold">MOZA SR-P Lite</strong>. Koniec z zimną, śliską blachą podczas jazdy w skarpetkach.
+                    </p>
+
+                    <!-- Szybkie parametry -->
+                    <div class="grid grid-cols-3 gap-3 pt-1">
+                        <div class="bg-carbon/90 border border-borderTech rounded-xl p-3">
+                            <div class="font-mono text-[10px] text-gray-400 uppercase">Zestaw 2 szt.</div>
+                            <div class="font-display font-bold text-white text-lg mt-0.5">49,99 zł</div>
+                        </div>
+                        <div class="bg-carbon/90 border border-racingOrange/40 rounded-xl p-3">
+                            <div class="font-mono text-[10px] text-racingOrange uppercase">Zestaw 3 szt.</div>
+                            <div class="font-display font-bold text-white text-lg mt-0.5">59,99 zł</div>
+                        </div>
+                        <div class="bg-carbon/90 border border-borderTech rounded-xl p-3">
+                            <div class="font-mono text-[10px] text-gray-400 uppercase">Wzory</div>
+                            <div class="font-display font-bold text-telemetryCyan text-lg mt-0.5">4 opcje</div>
+                        </div>
+                    </div>
+
+                    <!-- Przyciski CTA -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#konfigurator" class="inline-flex items-center justify-center gap-2 bg-racingOrange hover:bg-racingAmber text-white font-display font-bold uppercase tracking-wide px-7 py-4 rounded-xl text-base transition-all shadow-xl shadow-racingOrange/25 active:scale-95">
+                            <span>Wybierz wzór i zamów</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <a href="https://allegrolokalnie.pl/oferta/nakladki-na-pedaly-moza-srp-lite-tpu-honeycomb-r3-r5-simracing-3szt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-carbon hover:bg-carbonLight text-gray-200 border border-borderTech hover:border-gray-600 font-medium px-6 py-4 rounded-xl text-sm sm:text-base transition-all">
+                            <span>Zobacz ofertę na Allegro Lokalnie</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Zdjęcie główne (images/hero-pedals.jpg) + pływające badge -->
+                <div class="lg:col-span-6">
+                    <div class="relative group">
+                        <!-- Pomarańczowa poświata ambient w tle -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-racingOrange/30 via-amber-500/15 to-telemetryCyan/20 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity"></div>
+
+                        <div class="relative bg-carbon border border-borderTech rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Zdjęcie pedałów MOZA SR-P Lite z nakładkami Honeycomb -->
+                            <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
+                                <img
+                                    src="images/hero-pedals.jpg"
+                                    alt="Pedały MOZA SR-P Lite z założonymi czarnymi nakładkami SimLab3D Honeycomb TPU"
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                                    onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');"
+                                >
+
+                                <!-- Awaryjny podgląd wektorowy, jeśli plik images/hero-pedals.jpg nie został jeszcze wgrany -->
+                                <div id="hero-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-carbonLight to-obsidian">
+                                    <svg class="w-24 h-24 text-racingOrange mb-3 opacity-80" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="20" y="10" width="80" height="130" rx="16" fill="#11141B"/>
+                                        <path d="M40 35L60 25L80 35V55L60 65L40 55V35Z" stroke-opacity="0.7"/>
+                                        <path d="M40 75L60 65L80 75V95L60 105L40 95V75Z" stroke-opacity="0.7"/>
+                                    </svg>
+                                    <span class="font-mono text-xs text-gray-300">Wgraj zdjęcie jako: <strong class="text-racingOrange">images/hero-pedals.jpg</strong></span>
+                                </div>
+
+                                <!-- Subtelny gradient u dołu zdjęcia -->
+                                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent"></div>
+
+                                <!-- Pływający badge prawy górny -->
+                                <div class="absolute top-3.5 right-3.5 bg-obsidian/85 backdrop-blur-md border border-borderTech px-3 py-1.5 rounded-lg font-mono text-[11px] text-white flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    Polski projekt & druk 3D
+                                </div>
+                            </div>
+
+                            <!-- Pasek pływających specyfikacji pod zdjęciem -->
+                            <div class="grid grid-cols-3 divide-x divide-borderTech bg-carbon border-t border-borderTech text-center py-3 px-2">
+                                <div class="px-2">
+                                    <div class="font-mono text-[11px] text-racingOrange font-bold">15 SEKUND</div>
+                                    <div class="text-[11px] text-gray-400">Montaż bez narzędzi</div>
+                                </div>
+                                <div class="px-2">
+                                    <div class="font-mono text-[11px] text-white font-bold">4 WZORY</div>
+                                    <div class="text-[11px] text-gray-400">Bieżnika do wyboru</div>
+                                </div>
+                                <div class="px-2">
+                                    <div class="font-mono text-[11px] text-telemetryCyan font-bold">TPU 95A</div>
+                                    <div class="text-[11px] text-gray-400">Struktura PEI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ZALETY I KONSTRUKCJA (DLACZEGO WARTO?) ==================== -->
+    <section id="zalety" class="py-20 bg-carbon/40 border-b border-borderTech">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-12">
+                <span class="font-mono text-xs text-racingOrange uppercase tracking-widest">// INŻYNIERIA I KOMFORT</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 uppercase">
+                    Dlaczego warto zmienić fabryczną blachę?
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">
+                    Fabryczne, gołe blachy w pedałach MOZA SR-P Lite są twarde, zimne i całkowicie gładkie. Zobacz, jak działa konstrukcja SimLab3D od spodu i od strony roboczej.
+                </p>
+            </div>
+
+            <!-- Układ dzielony: Zdjęcie detalu kołnierza + 4 karty zalet -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Lewa kolumna: Zdjęcie detalu konstrukcyjnego (images/detail-bottom.jpg) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-carbon border border-borderTech rounded-2xl overflow-hidden shadow-xl">
+                        <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
+                            <img
+                                src="images/detail-bottom.jpg"
+                                alt="Budowa nakładki SimLab3D TPU — wyprofilowany kołnierz od spodu oraz satynowo-chropowata powierzchnia z płyty strukturalnej"
+                                class="w-full h-full object-cover object-center"
+                                onerror="this.style.display='none'; document.getElementById('detail-fallback').classList.remove('hidden');"
+                            >
+                            <div id="detail-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-carbonLight">
+                                <span class="font-mono text-xs text-gray-300">Wgraj zdjęcie detalu spodu i góry jako:<br><strong class="text-racingOrange">images/detail-bottom.jpg</strong></span>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2 border-t border-borderTech">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-white uppercase">Konstrukcja „Case-Fit”</span>
+                                <span class="font-mono text-[11px] text-racingOrange bg-racingOrange/10 border border-racingOrange/30 px-2 py-0.5 rounded">0 śrub • 0 kleju</span>
+                            </div>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Po lewej: <strong class="text-gray-200">wyprofilowany kołnierz od spodu</strong>, który obejmuje oryginalną płytkę MOZA. Po prawej: <strong class="text-gray-200">faktura z płyty strukturalnej PEI</strong> zapewniająca pewny kontakt ze stopą.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: 4 ostre karty zalet -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <!-- Karta 1 -->
+                    <div class="bg-carbon border border-borderTech rounded-2xl p-6 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-racingOrange/15 border border-racingOrange/30 flex items-center justify-center text-racingOrange mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Komfort w skarpetkach i cienkich butach</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                            Elastyczny poliuretan <strong class="text-gray-200">TPU 95A</strong> izoluje stopę od zimnego, twardego metalu i lekko amortyzuje nacisk podczas wielogodzinnych sesji.
+                        </p>
+                    </div>
+
+                    <!-- Karta 2 -->
+                    <div class="bg-carbon border border-borderTech rounded-2xl p-6 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-telemetryCyan/10 border border-telemetryCyan/30 flex items-center justify-center text-telemetryCyan mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Satynowo-chropowata faktura PEI</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                            Delikatnie ziarnista powierzchnia z płyty strukturalnej poprawia wyczucie pedału <strong class="text-gray-200">bez agresywnego tarcia, które niszczy skarpetki</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Karta 3 -->
+                    <div class="bg-carbon border border-borderTech rounded-2xl p-6 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-racingOrange/15 border border-racingOrange/30 flex items-center justify-center text-racingOrange mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Montaż jak case na telefon</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                            Wyprofilowany kołnierz od spodu pozwala wsunąć nakładkę od góry w kilka sekund. Siedzi ciasno, nie przesuwa się i nie wymaga żadnego kleju ani śrub.
+                        </p>
+                    </div>
+
+                    <!-- Karta 4 -->
+                    <div class="bg-carbon border border-borderTech rounded-2xl p-6 card-glow">
+                        <div class="w-11 h-11 rounded-xl bg-telemetryCyan/10 border border-telemetryCyan/30 flex items-center justify-center text-telemetryCyan mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Ochrona fabrycznych płytek</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                            Zabezpiecza oryginalne aluminium MOZA przed wycieraniem i zarysowaniami od twardych podeszw butów, utrzymując zestaw w idealnym stanie.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. WYBÓR WZORU & PORÓWNYWARKA 4W1 ==================== -->
+    <section id="wzory" class="py-20 border-b border-borderTech">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-racingOrange uppercase tracking-widest">// 4 WZORY BIEŻNIKA</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 uppercase">
+                        Wybierz teksturę pod swój styl jazdy
+                    </h2>
+                </div>
+                <!-- Przycisk otwierający grafikę porównawczą 4w1 (images/all-patterns.jpg) -->
+                <button type="button" onclick="toggleComparisonModal(true)" class="inline-flex items-center gap-2 bg-carbon hover:bg-carbonLight border border-borderTech hover:border-racingOrange text-gray-200 font-mono text-xs px-4 py-3 rounded-xl transition-all self-start md:self-auto">
+                    <svg class="w-4 h-4 text-racingOrange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                    </svg>
+                    <span>Porównaj wszystkie 4 wzory na jednym ekranie</span>
+                </button>
+            </div>
+
+            <!-- Siatka 4 kart ze zdjęciami konkretnych wzorów -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Wzór 1: Honeycomb -->
+                <div onclick="selectPattern('Honeycomb')" data-pattern-card="Honeycomb" class="pattern-card card-glow card-selected cursor-pointer bg-carbon border border-borderTech rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[3/4] bg-obsidian overflow-hidden border-b border-borderTech">
+                            <img
+                                src="images/honeycomb.jpg"
+                                alt="Nakładka MOZA SR-P Lite — wzór Honeycomb"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden w-full h-full flex items-center justify-center p-4 text-center font-mono text-xs text-gray-400">
+                                images/honeycomb.jpg
+                            </div>
+                            <span class="absolute top-3 right-3 bg-racingOrange text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded uppercase shadow">
+                                Bestseller
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Honeycomb</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Klasyczny heksagonalny plaster miodu. Równomiernie rozkłada nacisk stopy i daje pewny grip zarówno w skarpetkach, jak i butach.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-obsidian/60 border-t border-borderTech flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-gray-400">Klasyczny Hex Grip</span>
+                        <span class="select-label font-mono text-xs font-bold text-racingOrange">Wybrano ✓</span>
+                    </div>
+                </div>
+
+                <!-- Wzór 2: Tire -->
+                <div onclick="selectPattern('Tire')" data-pattern-card="Tire" class="pattern-card card-glow cursor-pointer bg-carbon border border-borderTech rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[3/4] bg-obsidian overflow-hidden border-b border-borderTech">
+                            <img
+                                src="images/tire.jpg"
+                                alt="Nakładka MOZA SR-P Lite — wzór Tire"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden w-full h-full flex items-center justify-center p-4 text-center font-mono text-xs text-gray-400">
+                                images/tire.jpg
+                            </div>
+                            <span class="absolute top-3 right-3 bg-obsidian/85 border border-borderTech text-gray-200 font-mono text-[10px] px-2.5 py-0.5 rounded uppercase">
+                                Kierunkowy
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Tire</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Wzór inspirowany bieżnikiem opony wyścigowej. Kierunkowe żłobienia stabilizują stopę w pionie podczas mocnego hamowania.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-obsidian/60 border-t border-borderTech flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-gray-400">Bieżnik Opony</span>
+                        <span class="select-label font-mono text-xs text-gray-400">Wybierz →</span>
+                    </div>
+                </div>
+
+                <!-- Wzór 3: Race Triangle -->
+                <div onclick="selectPattern('Race Triangle')" data-pattern-card="Race Triangle" class="pattern-card card-glow cursor-pointer bg-carbon border border-borderTech rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[3/4] bg-obsidian overflow-hidden border-b border-borderTech">
+                            <img
+                                src="images/race-triangle.jpg"
+                                alt="Nakładka MOZA SR-P Lite — wzór Race Triangle"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden w-full h-full flex items-center justify-center p-4 text-center font-mono text-xs text-gray-400">
+                                images/race-triangle.jpg
+                            </div>
+                            <span class="absolute top-3 right-3 bg-obsidian/85 border border-borderTech text-gray-200 font-mono text-[10px] px-2.5 py-0.5 rounded uppercase">
+                                Geometric
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Race Triangle</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Agresywna, geometryczna kratownica trójkątów. Maksymalne odchudzenie struktury i wyraźny feedback pod podeszwą.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-obsidian/60 border-t border-borderTech flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-gray-400">Geometryczny</span>
+                        <span class="select-label font-mono text-xs text-gray-400">Wybierz →</span>
+                    </div>
+                </div>
+
+                <!-- Wzór 4: Motorsport GT -->
+                <div onclick="selectPattern('Motorsport GT')" data-pattern-card="Motorsport GT" class="pattern-card card-glow cursor-pointer bg-carbon border border-borderTech rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[3/4] bg-obsidian overflow-hidden border-b border-borderTech">
+                            <img
+                                src="images/motorsport-gt.jpg"
+                                alt="Nakładka MOZA SR-P Lite — wzór Motorsport GT"
+                                class="w-full h-full object-cover object-center transition-transform duration-300 hover:scale-105"
+                                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                            >
+                            <div class="hidden w-full h-full flex items-center justify-center p-4 text-center font-mono text-xs text-gray-400">
+                                images/motorsport-gt.jpg
+                            </div>
+                            <span class="absolute top-3 right-3 bg-obsidian/85 border border-borderTech text-gray-200 font-mono text-[10px] px-2.5 py-0.5 rounded uppercase">
+                                GT Spec
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Motorsport GT</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mt-2 leading-relaxed">
+                                Gęsta perforacja inspirowana pedałami aut klasy GT3/GT4. Płynna praca stopy przy międzygazach (heel &amp; toe).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-obsidian/60 border-t border-borderTech flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-gray-400">Perforacja GT</span>
+                        <span class="select-label font-mono text-xs text-gray-400">Wybierz →</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. KONFIGURATOR ZESTAWU & CENA ==================== -->
+    <section id="konfigurator" class="py-20 bg-carbon/30 border-b border-borderTech">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-mono text-xs text-racingOrange uppercase tracking-widest">// KONFIGURATOR ZAMÓWIENIA</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 uppercase">
+                    Wybierz swój zestaw
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-2">
+                    Skonfiguruj liczbę nakładek i wzór bieżnika, skopiuj gotową treść do pola „Wiadomość dla sprzedającego” i sfinalizuj zakup na Allegro Lokalnie.
+                </p>
+            </div>
+
+            <div class="bg-carbon border border-borderTech rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Lewa strona konfiguratora (Kroki 1 i 2) -->
+                    <div class="lg:col-span-7 space-y-7">
+
+                        <!-- Krok 1: Wybór zestawu -->
+                        <div>
+                            <label class="block font-mono text-xs text-gray-400 uppercase tracking-wider mb-3">
+                                1. Wybierz liczbę nakładek w zestawie:
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Opcja 2 szt. -->
+                                <div onclick="selectKit(2)" id="kit-card-2" class="cursor-pointer rounded-2xl border border-borderTech bg-obsidian p-5 transition-all hover:border-gray-600">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-display font-bold text-lg text-white">Zestaw 2 szt.</span>
+                                        <span id="kit-radio-2" class="w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center"></span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1">Gaz + Hamulec (standard R3 / R5)</p>
+                                    <div class="mt-4 font-display font-bold text-2xl text-white">
+                                        49,99 <span class="text-sm font-sans font-normal text-gray-400">zł</span>
+                                    </div>
+                                </div>
+
+                                <!-- Opcja 3 szt. -->
+                                <div onclick="selectKit(3)" id="kit-card-3" class="cursor-pointer rounded-2xl border-2 border-racingOrange bg-racingOrange/10 p-5 relative transition-all">
+                                    <span class="absolute -top-3 right-4 bg-racingOrange text-white font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
+                                        Najpopularniejszy do driftu
+                                    </span>
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-display font-bold text-lg text-white">Zestaw 3 szt.</span>
+                                        <span id="kit-radio-3" class="w-5 h-5 rounded-full border-2 border-racingOrange bg-racingOrange flex items-center justify-center">
+                                            <span class="w-2 h-2 rounded-full bg-white"></span>
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-gray-300 mt-1">Gaz + Hamulec + Sprzęgło</p>
+                                    <div class="mt-4 font-display font-bold text-2xl text-white">
+                                        59,99 <span class="text-sm font-sans font-normal text-gray-300">zł</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Krok 2: Wybór wzoru bieżnika -->
+                        <div>
+                            <label class="block font-mono text-xs text-gray-400 uppercase tracking-wider mb-3">
+                                2. Wybierz wzór bieżnika:
+                            </label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="selectPattern('Honeycomb')" data-cfg-btn="Honeycomb" class="cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-racingOrange bg-racingOrange/15 text-white font-semibold text-left transition-all">
+                                    Honeycomb
+                                </button>
+                                <button type="button" onclick="selectPattern('Tire')" data-cfg-btn="Tire" class="cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-borderTech bg-obsidian text-gray-400 hover:text-white text-left transition-all">
+                                    Tire
+                                </button>
+                                <button type="button" onclick="selectPattern('Race Triangle')" data-cfg-btn="Race Triangle" class="cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-borderTech bg-obsidian text-gray-400 hover:text-white text-left transition-all">
+                                    Race Triangle
+                                </button>
+                                <button type="button" onclick="selectPattern('Motorsport GT')" data-cfg-btn="Motorsport GT" class="cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-borderTech bg-obsidian text-gray-400 hover:text-white text-left transition-all">
+                                    Motorsport GT
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Informacja o kolorze -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-obsidian border border-borderTech rounded-xl p-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-6 h-6 rounded-full bg-[#141619] border-2 border-gray-500 shrink-0"></span>
+                                <div>
+                                    <div class="text-sm font-medium text-white">Czarny (Mat / Struktura PEI)</div>
+                                    <div class="text-xs text-gray-400">Dostępny w stałej sprzedaży</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-[11px] text-telemetryCyan bg-telemetryCyan/10 border border-telemetryCyan/25 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+                                Wkrótce nowe warianty kolorystyczne
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- Prawa strona konfiguratora: Smart Order Helper Box -->
+                    <div class="lg:col-span-5 bg-obsidian border border-borderTech rounded-2xl p-6 space-y-5">
+                        <div class="border-b border-borderTech pb-4">
+                            <span class="font-mono text-xs text-gray-400 uppercase">Twoja konfiguracja</span>
+                            <div class="flex items-baseline justify-between mt-2 gap-2">
+                                <span id="summary-kit-name" class="font-display font-bold text-lg text-white">Zestaw 3 szt. (Gaz + Hamulec + Sprzęgło)</span>
+                                <span id="summary-price" class="font-display font-bold text-2xl text-racingOrange shrink-0">59,99 zł</span>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">
+                                Wzór bieżnika: <strong id="summary-pattern-name" class="text-white">Honeycomb</strong>
+                            </div>
+                        </div>
+
+                        <!-- Generator wiadomości do Allegro Lokalnie -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[11px] text-telemetryCyan uppercase">3. Wiadomość dla sprzedającego:</span>
+                                <span id="copy-toast" class="font-mono text-[11px] text-emerald-400 opacity-0 transition-opacity font-bold">✓ Skopiowano!</span>
+                            </div>
+                            <textarea id="seller-message-box" rows="2" readonly class="w-full bg-carbon border border-borderTech rounded-xl p-3 font-mono text-xs text-gray-200 focus:outline-none resize-none">Wzór: Honeycomb | Zestaw: 3 szt. (Gaz + Hamulec + Sprzęgło)</textarea>
+
+                            <button type="button" onclick="copySellerMessage()" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-carbonLight hover:bg-gray-700 border border-borderTech text-white font-mono text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4 text-telemetryCyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+                                </svg>
+                                <span>Kopiuj treść wiadomości</span>
+                            </button>
+                            <p class="text-[11px] text-gray-500 mt-2 leading-snug">
+                                Wklej skopiowany tekst w polu „Wiadomość dla sprzedającego” podczas zakupu na Allegro Lokalnie.
+                            </p>
+                        </div>
+
+                        <!-- Przycisk przejścia na Allegro Lokalnie -->
+                        <div class="pt-1">
+                            <a href="https://allegrolokalnie.pl/oferta/nakladki-na-pedaly-moza-srp-lite-tpu-honeycomb-r3-r5-simracing-3szt" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 bg-racingOrange hover:bg-racingAmber text-white font-display font-bold uppercase tracking-wide py-4 px-5 rounded-xl transition-all shadow-lg shadow-racingOrange/25 active:scale-95">
+                                <span>Przejdź do zakupu na Allegro Lokalnie</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KOMPATYBILNOŚĆ I SPECYFIKACJA TECHNICZNA ==================== -->
+    <section id="kompatybilnosc" class="py-20 border-b border-borderTech">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+            <div>
+                <span class="font-mono text-xs text-telemetryCyan uppercase tracking-widest">// DOPASOWANIE & SPECYFIKACJA</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 uppercase">
+                    Kompatybilność sprzętowa
+                </h2>
+            </div>
+
+            <!-- Ramki TAK vs NIE -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Zielona ramka: Pasuje idealnie -->
+                <div class="bg-carbon border border-emerald-500/35 rounded-2xl p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-bold mb-4">
+                        <span>✓ PASUJE IDEALNIE DO:</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Pedały MOZA SR-P Lite</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                            <span>Zestawy <strong class="text-white">MOZA R5 Bundle</strong> (pedały SR-P Lite)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                            <span>Zestawy <strong class="text-white">MOZA R3 Bundle</strong> (PC oraz Xbox — pedały SR-P Lite)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                            <span>Osobne zestawy 2- i 3-pedałowe <strong class="text-white">SR-P Lite</strong> (wszystkie 3 pedały mają identyczny wymiar płytki — nakładki są w 100% zamienne).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Czerwona ramka: Brak kompatybilności -->
+                <div class="bg-carbon border border-red-500/40 rounded-2xl p-6 sm:p-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 text-red-400 font-mono text-xs font-bold mb-4">
+                        <span>✕ UWAGA — BRAK KOMPATYBILNOŚCI</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Nie pasują do wersji Load Cell!</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Nakładki <strong class="text-red-400">nie pasują do pedałów MOZA SR-P z czujnikiem Load Cell</strong> (sprzedawanych oddzielnie w wyższej serii, posiadających większe, inaczej wyprofilowane płytki).
+                    </p>
+                    <div class="mt-4 p-3.5 rounded-xl bg-obsidian border border-borderTech text-xs text-gray-400 font-mono">
+                        Podpowiedź: Pedały dołączane fabrycznie w pudełku z bazą MOZA R3 lub R5 to zawsze wersja SR-P Lite — te nakładki pasują na nie bez żadnych przeróbek.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela / lista specyfikacji technicznej -->
+            <div class="bg-carbon border border-borderTech rounded-2xl p-6 sm:p-8">
+                <h3 class="font-display font-bold text-lg text-white uppercase mb-5">Specyfikacja techniczna produktu</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-obsidian border border-borderTech rounded-xl p-4">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase">Materiał</div>
+                        <div class="font-semibold text-white text-sm mt-1">Elastomer TPU 95A</div>
+                    </div>
+                    <div class="bg-obsidian border border-borderTech rounded-xl p-4">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase">Technologia</div>
+                        <div class="font-semibold text-white text-sm mt-1">Druk 3D FDM na płycie strukturalnej</div>
+                    </div>
+                    <div class="bg-obsidian border border-borderTech rounded-xl p-4">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase">Montaż</div>
+                        <div class="font-semibold text-white text-sm mt-1">Wciskany od góry / kołnierz zaciskowy</div>
+                    </div>
+                    <div class="bg-obsidian border border-borderTech rounded-xl p-4">
+                        <div class="font-mono text-[11px] text-gray-400 uppercase">Zawartość zestawu</div>
+                        <div class="font-semibold text-white text-sm mt-1">2 lub 3 nakładki TPU (pedały na zdjęciach mają charakter poglądowy)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. SIMLAB3D R&D / WKRÓTCE W OFERCIE ==================== -->
+    <section id="rd" class="py-20 bg-carbon/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-racingOrange uppercase tracking-widest">// WARSZTAT SIMLAB3D R&amp;D</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 uppercase">
+                        Wkrótce w ofercie SimLab3D
+                    </h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md">
+                    Rozwijamy kolejne akcesoria simracingowe projektowane od zera i testowane w realnych warunkach na torze.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-carbon border border-borderTech rounded-2xl p-6">
+                    <span class="inline-block font-mono text-[10px] text-racingOrange bg-racingOrange/10 border border-racingOrange/30 px-2.5 py-0.5 rounded uppercase mb-3">
+                        W przygotowaniu
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white">Mod oporu hamulca i sprzęgła do MOZA SR-P Lite</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Zestawy poprawiające progresję pedału hamulca oraz wyraźniejszy punkt brania sprzęgła pod drift i wyścigi GT.
+                    </p>
+                </div>
+
+                <div class="bg-carbon border border-borderTech rounded-2xl p-6">
+                    <span class="inline-block font-mono text-[10px] text-telemetryCyan bg-telemetryCyan/10 border border-telemetryCyan/30 px-2.5 py-0.5 rounded uppercase mb-3">
+                        Nowe warianty
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white">Wersje kolorystyczne nakładek TPU</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Rozszerzenie palety elastomerów TPU o kolory dopasowane pod setupy simracingowe (m.in. czerwień, pomarańcz MOZA oraz grafit).
+                    </p>
+                </div>
+
+                <div class="bg-carbon border border-borderTech rounded-2xl p-6">
+                    <span class="inline-block font-mono text-[10px] text-telemetryCyan bg-telemetryCyan/10 border border-telemetryCyan/30 px-2.5 py-0.5 rounded uppercase mb-3">
+                        Prototypowanie
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white">Uchwyty ścienne QR i akcesoria do kokpitów</h3>
+                    <p class="text-gray-400 text-sm mt-2 leading-relaxed">
+                        Wytrzymałe uchwyty na kierownice z systemem Quick Release, mocowania dashboardów oraz organizery przewodów.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. STOPKA ==================== -->
+    <footer class="bg-obsidian border-t border-borderTech py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-racingOrange to-racingAmber flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-display font-bold text-lg text-white tracking-wider uppercase">
+                        SIMLAB<span class="text-racingOrange">3D</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-gray-500">simlab3d.pl</div>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right space-y-1.5">
+                <p class="text-xs text-gray-300">
+                    Projekt i wykonanie autorskie SimLab3D. Wszelkie prawa zastrzeżone.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-end gap-4 text-xs">
+                    <a href="https://allegrolokalnie.pl/oferta/nakladki-na-pedaly-moza-srp-lite-tpu-honeycomb-r3-r5-simracing-3szt" target="_blank" rel="noopener noreferrer" class="text-racingOrange hover:text-racingAmber font-mono underline underline-offset-4">
+                        Oficjalna oferta na Allegro Lokalnie →
+                    </a>
+                </div>
+                <p class="font-mono text-[10px] text-gray-600 pt-1">
+                    MOZA Racing oraz SR-P Lite są znakami towarowymi ich właścicieli i zostały użyte wyłącznie w celu określenia kompatybilności.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LIGHTBOX / MODAL PORÓWNANIA 4W1 (images/all-patterns.jpg) ==================== -->
+    <div id="comparison-modal" onclick="toggleComparisonModal(false)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-2xl w-full bg-carbon border border-borderTech rounded-2xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-borderTech">
+                <span class="font-display font-bold text-white uppercase tracking-wide">Porównanie 4 wzorów — SimLab3D</span>
+                <button type="button" onclick="toggleComparisonModal(false)" class="text-gray-400 hover:text-white font-mono text-sm px-2 py-1">
+                    Zamknij ✕
+                </button>
+            </div>
+            <div class="bg-obsidian p-2 flex items-center justify-center">
+                <img
+                    src="images/all-patterns.jpg"
+                    alt="SimLab3D — Zestawienie wszystkich 4 wzorów nakładek na pedały MOZA SR-P Lite: Tire, Honeycomb, Race Triangle, Motorsport GT"
+                    class="max-h-[75vh] w-auto rounded-xl object-contain"
+                    onerror="this.style.display='none'; document.getElementById('modal-fallback').classList.remove('hidden');"
+                >
+                <div id="modal-fallback" class="hidden p-10 text-center font-mono text-xs text-gray-300">
+                    Wgraj zbiorczą grafikę 4 wzorów jako: <strong class="text-racingOrange">images/all-patterns.jpg</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SKRYPT INTERAKTYWNY ==================== -->
+    <script>
+        let selectedPattern = 'Honeycomb';
+        let selectedKit = 3;
+
+        // Wybór wzoru bieżnika
+        function selectPattern(patternName) {
+            selectedPattern = patternName;
+
+            // Aktualizacja kart wzorów
+            document.querySelectorAll('.pattern-card').forEach(card => {
+                const isMatch = card.getAttribute('data-pattern-card') === patternName;
+                const label = card.querySelector('.select-label');
+                if (isMatch) {
+                    card.classList.add('card-selected');
+                    if (label) {
+                        label.textContent = 'Wybrano ✓';
+                        label.className = 'select-label font-mono text-xs font-bold text-racingOrange';
+                    }
+                } else {
+                    card.classList.remove('card-selected');
+                    if (label) {
+                        label.textContent = 'Wybierz →';
+                        label.className = 'select-label font-mono text-xs text-gray-400';
+                    }
+                }
+            });
+
+            // Aktualizacja przycisków w konfiguratorze
+            document.querySelectorAll('.cfg-pat-btn').forEach(btn => {
+                const isMatch = btn.getAttribute('data-cfg-btn') === patternName;
+                if (isMatch) {
+                    btn.className = 'cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-racingOrange bg-racingOrange/15 text-white font-semibold text-left transition-all';
+                } else {
+                    btn.className = 'cfg-pat-btn py-3 px-4 rounded-xl font-mono text-xs sm:text-sm border border-borderTech bg-obsidian text-gray-400 hover:text-white text-left transition-all';
+                }
+            });
+
+            updateOrderHelper();
+        }
+
+        // Wybór wariantu ilościowego (2 szt. lub 3 szt.)
+        function selectKit(kitCount) {
+            selectedKit = kitCount;
+
+            const card2 = document.getElementById('kit-card-2');
+            const card3 = document.getElementById('kit-card-3');
+            const radio2 = document.getElementById('kit-radio-2');
+            const radio3 = document.getElementById('kit-radio-3');
+
+            if (kitCount === 2) {
+                card2.className = 'cursor-pointer rounded-2xl border-2 border-racingOrange bg-racingOrange/10 p-5 transition-all';
+                radio2.className = 'w-5 h-5 rounded-full border-2 border-racingOrange bg-racingOrange flex items-center justify-center';
+                radio2.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span>';
+
+                card3.className = 'cursor-pointer rounded-2xl border border-borderTech bg-obsidian p-5 relative transition-all hover:border-gray-600';
+                radio3.className = 'w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center';
+                radio3.innerHTML = '';
+            } else {
+                card3.className = 'cursor-pointer rounded-2xl border-2 border-racingOrange bg-racingOrange/10 p-5 relative transition-all';
+                radio3.className = 'w-5 h-5 rounded-full border-2 border-racingOrange bg-racingOrange flex items-center justify-center';
+                radio3.innerHTML = '<span class="w-2 h-2 rounded-full bg-white"></span>';
+
+                card2.className = 'cursor-pointer rounded-2xl border border-borderTech bg-obsidian p-5 transition-all hover:border-gray-600';
+                radio2.className = 'w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center';
+                radio2.innerHTML = '';
+            }
+
+            updateOrderHelper();
+        }
+
+        // Aktualizacja podsumowania i treści wiadomości dla sprzedającego
+        function updateOrderHelper() {
+            const kitNameEl = document.getElementById('summary-kit-name');
+            const priceEl = document.getElementById('summary-price');
+            const patternEl = document.getElementById('summary-pattern-name');
+            const msgBox = document.getElementById('seller-message-box');
+
+            patternEl.textContent = selectedPattern;
+
+            if (selectedKit === 2) {
+                kitNameEl.textContent = 'Zestaw 2 szt. (Gaz + Hamulec)';
+                priceEl.textContent = '49,99 zł';
+                msgBox.value = `Wzór: ${selectedPattern} | Zestaw: 2 szt. (Gaz + Hamulec)`;
+            } else {
+                kitNameEl.textContent = 'Zestaw 3 szt. (Gaz + Hamulec + Sprzęgło)';
+                priceEl.textContent = '59,99 zł';
+                msgBox.value = `Wzór: ${selectedPattern} | Zestaw: 3 szt. (Gaz + Hamulec + Sprzęgło)`;
+            }
+        }
+
+        // Kopiowanie wiadomości do schowka (kompatybilne z iFrame i GitHub Pages)
+        function copySellerMessage() {
+            const msgBox = document.getElementById('seller-message-box');
+            const toast = document.getElementById('copy-toast');
+
+            msgBox.select();
+            msgBox.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 2200);
+            } catch (err) {
+                console.error('Błąd kopiowania:', err);
+            }
+        }
+
+        // Otwieranie / zamykanie modalu z porównaniem 4 wzorów
+        function toggleComparisonModal(show) {
+            const modal = document.getElementById('comparison-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
