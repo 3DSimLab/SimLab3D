@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexTread3D — TPU 95A Pedal Covers for MOZA</title>
+  <meta name="description" content="Anti-slip TPU 95A 3D-printed pedal covers for MOZA SR-P Lite (R3 & R5), SR-P2 Lite (R5 Pro) and SR-P2 Load Cell." />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --bg-elev: #121418;
+      --card: #161920;
+      --border: #252a34;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #ff6600;
+      --accent-hover: #ff7a1f;
+      --accent-glow: rgba(255, 102, 0, 0.25);
+      --green: #22c55e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 102, 0, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(255, 102, 0, 0.05), transparent 40%),
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 12, 14, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-size: 1.2rem;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-fallback span { color: var(--accent); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-paypal {
+      background: #0070ba;
+      color: #fff;
+    }
+    .btn-paypal:hover { background: #005ea6; }
+
+    .btn-revolut {
+      background: #ffffff;
+      color: #0b0c0e;
+    }
+    .btn-revolut:hover { background: #e5e7eb; }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 102, 0, 0.12);
+      color: #ff8c3a;
+      border: 1px solid rgba(255, 102, 0, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+    }
+
+    .compat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill.ok::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: var(--card);
+    }
+
+    .hero-media img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* PATTERNS */
+    .patterns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pattern-card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .pattern-card:hover {
+      border-color: #464f60;
+      transform: translateY(-2px);
+    }
+
+    .pattern-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .pattern-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .pattern-tag.alt {
+      background: #0ea5e9;
+    }
+
+    .pattern-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pattern-info {
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pattern-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .pattern-card.selected .check-dot {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .showcase-wrap {
+      margin-top: 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .showcase-wrap img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ORDER BOX */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .set-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .set-option {
+      background: var(--bg-elev);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .set-option.selected {
+      border-color: var(--accent);
+      background: rgba(255, 102, 0, 0.08);
+    }
+
+    .set-option .set-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: block;
+    }
+
+    .set-option .set-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: block;
+      margin: 2px 0 8px;
+    }
+
+    .set-option .set-price {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .summary-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      padding: 4px 0;
+      color: var(--muted);
+    }
+
+    .summary-row strong { color: var(--text); }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .summary-row.total strong { color: var(--accent); }
+
+    .copy-box {
+      background: #0d0f13;
+      border: 1px dashed #394150;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+      word-break: break-word;
+      white-space: pre-line;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .warn-box {
+      background: rgba(234, 179, 8, 0.08);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fde047;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* SPECS */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .specs-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .specs-img img {
+      width: 100%;
+      display: block;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spec-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+    }
+
+    .spec-list li strong {
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .order-grid, .specs-grid { grid-template-columns: 1fr; }
+      .patterns-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .set-selector, .btn-row { grid-template-columns: 1fr; }
+      .patterns-grid { gap: 10px; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="images/logo.png" alt="HexTread3D" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+        <span class="brand-fallback" style="display:none;">HEXTREAD<span>3D</span></span>
+      </a>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn" id="btn-pl" type="button" onclick="setLang('pl')">PL</button>
+          <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="#order" class="btn btn-primary btn-sm" data-i18n="nav_order">Zamów</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-i18n="hero_badge">TPU 95A • Antypoślizgowe • Druk 3D</div>
+          <h1 data-i18n-html="hero_title">Pewny chwyt pod stopą.<br><span>Zero ślizgania.</span></h1>
+          <p class="lead" data-i18n="hero_lead">
+            Precyzyjnie dopasowane nakładki na pedały MOZA z elastycznego TPU 95A. Zakładasz w 5 sekund jak etui na telefon — bez kleju i bez śrub.
+          </p>
+          <div class="compat-pills">
+            <span class="pill ok">MOZA SR-P Lite (R3 & R5)</span>
+            <span class="pill ok">MOZA SR-P2 Lite (R5 Pro)</span>
+            <span class="pill ok">MOZA SR-P2 Load Cell</span>
+          </div>
+          <div class="hero-actions">
+            <a href="#order" class="btn btn-primary" data-i18n="hero_cta">Wybierz wzór i zamów</a>
+            <a href="#patterns" class="btn btn-secondary" data-i18n="hero_cta2">Zobacz wzory</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="images/hero-pedals.jpg" alt="HexTread3D TPU pedal covers on MOZA pedals" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PATTERNS -->
+    <section id="patterns">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pat_title">1. Wybierz wzór bieżnika</h2>
+          <p data-i18n="pat_sub">Kliknij wzór, który chcesz zamówić. Wszystkie mają ten sam sprawdzony profil montażowy.</p>
+        </div>
+
+        <div class="patterns-grid">
+          <div class="pattern-card selected" data-pattern="Honeycomb" onclick="selectPattern('Honeycomb')">
+            <span class="pattern-tag">BESTSELLER</span>
+            <img src="images/honeycomb.jpg" alt="Honeycomb" />
+            <div class="pattern-info">
+              <h3>Honeycomb</h3>
+              <span class="check-dot">✓</span>
+            </div>
+          </div>
+
+          <div class="pattern-card" data-pattern="Motorsport GT" onclick="selectPattern('Motorsport GT')">
+            <span class="pattern-tag alt">TOP CHOICE</span>
+            <img src="images/motorsport-gt.jpg" alt="Motorsport GT" />
+            <div class="pattern-info">
+              <h3>Motorsport GT</h3>
+              <span class="check-dot">✓</span>
+            </div>
+          </div>
+
+          <div class="pattern-card" data-pattern="Race Triangle" onclick="selectPattern('Race Triangle')">
+            <img src="images/race-triangle.jpg" alt="Race Triangle" />
+            <div class="pattern-info">
+              <h3>Race Triangle</h3>
+              <span class="check-dot">✓</span>
+            </div>
+          </div>
+
+          <div class="pattern-card" data-pattern="Tire" onclick="selectPattern('Tire')">
+            <img src="images/tire.jpg" alt="Tire" />
+            <div class="pattern-info">
+              <h3>Tire</h3>
+              <span class="check-dot">✓</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-wrap">
+          <img src="images/all-patterns.jpg" alt="All HexTread3D patterns overview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="ord_title">2. Konfiguracja i zamówienie</h2>
+          <p data-i18n="ord_sub">Wybierz komplet i przejdź do zamówienia.</p>
+        </div>
+
+        <div class="order-grid">
+          <!-- LEFT: SET SELECTOR -->
+          <div class="panel">
+            <h3 data-i18n="set_heading">Wybierz komplet</h3>
+            <div class="set-selector">
+              <button type="button" class="set-option selected" id="opt-2" onclick="selectSet(2)">
+                <span class="set-title" data-i18n="set2_title">2 sztuki</span>
+                <span class="set-sub" data-i18n="set2_sub">Gaz + Hamulec</span>
+                <span class="set-price" id="price-2">49,99 zł</span>
+              </button>
+              <button type="button" class="set-option" id="opt-3" onclick="selectSet(3)">
+                <span class="set-title" data-i18n="set3_title">3 sztuki</span>
+                <span class="set-sub" data-i18n="set3_sub">Gaz + Hamulec + Sprzęgło</span>
+                <span class="set-price" id="price-3">59,99 zł</span>
+              </button>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-row">
+                <span data-i18n="sum_pattern">Wybrany wzór:</span>
+                <strong id="sum-pattern">Honeycomb</strong>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="sum_set">Zestaw:</span>
+                <strong id="sum-set">2 sztuki (Gaz + Hamulec)</strong>
+              </div>
+              <div class="summary-row" id="sum-shipping-row" style="display:none;">
+                <span>GLS ParcelShop XS (<span id="sum-country">DE</span>):</span>
+                <strong id="sum-shipping">7,00 €</strong>
+              </div>
+              <div class="summary-row total">
+                <span data-i18n="sum_total">Razem:</span>
+                <strong id="sum-total">49,99 zł</strong>
+              </div>
+            </div>
+
+            <div class="warn-box" data-i18n-html="compat_warn">
+              <strong>Uwaga:</strong> Nakładki pasują do <strong>SR-P Lite (R3/R5), SR-P2 Lite (R5 Pro) oraz SR-P2 Load Cell</strong>. <u>Nie pasują</u> do 1. generacji MOZA SR-P Load Cell.
+            </div>
+          </div>
+
+          <!-- RIGHT: PL CHECKOUT -->
+          <div class="panel" id="checkout-pl">
+            <h3>Zamówienie w Polsce (Allegro Lokalnie)</h3>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">
+              Skopiuj gotową wiadomość dla sprzedającego i wklej ją przy zakupie na Allegro Lokalnie (InPost Paczkomat / Smart!).
+            </p>
+            <div class="copy-box" id="pl-msg"></div>
+            <div class="btn-stack">
+              <button type="button" class="btn btn-secondary" onclick="copyText('pl-msg')">📋 Skopiuj wzór zamówienia</button>
+              <a id="allegro-btn" href="#" target="_blank" rel="noopener" class="btn btn-primary">🛒 Kup na Allegro Lokalnie (2 szt.)</a>
+            </div>
+          </div>
+
+          <!-- RIGHT: EN CHECKOUT (GLS PARCELSHOP ONLY) -->
+          <div class="panel hidden" id="checkout-en">
+            <h3>International Order (EU • GLS ParcelShop)</h3>
+            <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">
+              Shipping exclusively to <strong>GLS ParcelShop / Locker</strong>. Fill in your details below, send the order summary, and pay via PayPal or Revolut.
+            </p>
+
+            <div class="field">
+              <label for="en-name">Full Name *</label>
+              <input type="text" id="en-name" placeholder="e.g. Max Müller" oninput="updateUI()" />
+            </div>
+
+            <div class="field">
+              <label for="en-email">Your Email *</label>
+              <input type="email" id="en-email" placeholder="max@example.com" oninput="updateUI()" />
+            </div>
+
+            <div class="field">
+              <label for="en-country">Country (GLS XS rate) *</label>
+              <select id="en-country" onchange="updateUI()"></select>
+              <div class="field-note">
+                For EE, IE, LT, LV, SE, UK or US shipping, contact us directly via email.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="en-parcelshop">GLS ParcelShop / Locker code, name & address *</label>
+              <input type="text" id="en-parcelshop" placeholder="e.g. DE-12345, Kiosk Musterstr. 12, Berlin" oninput="updateUI()" />
+              <div style="margin-top:8px;">
+                <a href="https://gls-group.com/GROUP/en/parcelshop-finder/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                  📍 Open GLS ParcelShop Map
+                </a>
+              </div>
+            </div>
+
+            <div class="error-msg" id="en-error">Please fill in your name, email, and GLS ParcelShop details first.</div>
+
+            <div class="copy-box" id="en-msg"></div>
+
+            <div class="btn-stack">
+              <div class="btn-row">
+                <a id="paypal-btn" href="#" target="_blank" rel="noopener" class="btn btn-paypal">Pay via PayPal</a>
+                <a id="revolut-btn" href="#" target="_blank" rel="noopener" class="btn btn-revolut">Pay via Revolut</a>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="sendEmailOrder()">✉️ Send Order Details (Email)</button>
+              <button type="button" class="btn btn-secondary" onclick="copyText('en-msg')">📋 Copy full order summary (for DM)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECS -->
+    <section id="specs">
+      <div class="container specs-grid">
+        <div class="specs-img">
+          <img src="images/detail-bottom.jpg" alt="HexTread3D TPU mounting rim detail" />
+        </div>
+        <div>
+          <div class="section-head" style="margin-bottom:18px;">
+            <h2 data-i18n="spec_title">Dlaczego TPU 95A?</h2>
+            <p data-i18n="spec_sub">Zaprojektowane pod realne katowanie na torze i w drifcie.</p>
+          </div>
+          <ul class="spec-list">
+            <li data-i18n-html="spec_1"><strong>Materiał TPU 95A:</strong> elastyczny, odporny na ścieranie i przyczepny zarówno w skarpetkach, jak i w butach do jazdy.</li>
+            <li data-i18n-html="spec_2"><strong>Montaż bez narzędzi:</strong> pełny kołnierz trzyma nakładkę jak etui na telefon — zero kleju, zero śrub.</li>
+            <li data-i18n-html="spec_3"><strong>Teksturowany front:</strong> świetna przyczepność i czyste, motorsportowe wykończenie.</li>
+            <li data-i18n-html="spec_4"><strong>Kolor:</strong> uniwersalny czarny mat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> <strong>HexTread3D</strong> •
+      <a href="mailto:ravmotophoto@gmail.com" style="color:var(--accent);">ravmotophoto@gmail.com</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Skopiowano!</div>
+
+  <script>
+    // =========================================================
+    // KONFIGURACJA — PODMIEŃ TYLKO PAYPAL_ME I REVOLUT_ME
+    // =========================================================
+    const CONFIG = {
+      CONTACT_EMAIL: 'ravmotophoto@gmail.com',
+      ALLEGRO_2PCS: 'https://allegrolokalnie.pl/oferta/nakladki-na-pedaly-moza-srp-lite-tpu-honeycomb-r3-r5-simracing-2szt',
+      ALLEGRO_3PCS: 'https://allegrolokalnie.pl/oferta/nakladki-na-pedaly-moza-srp-lite-tpu-honeycomb-r3-r5-simracing-3szt',
+      PAYPAL_ME: 'https://paypal.me/TWOJ_NICK',
+      REVOLUT_ME: 'https://revolut.me/TWOJ_NICK',
+      PRICES_PLN: { 2: 49.99, 3: 59.99 },
+      PRICES_EUR: { 2: 16.00, 3: 19.00 }
+    };
+
+    // Stawki GLS XS (EUR)
+    const GLS_COUNTRIES = [
+      { code: 'DE', name: 'Germany (DE)', rate: 7.00 },
+      { code: 'CZ', name: 'Czech Republic (CZ)', rate: 7.00 },
+      { code: 'SK', name: 'Slovakia (SK)', rate: 7.00 },
+      { code: 'HR', name: 'Croatia (HR)', rate: 9.50 },
+      { code: 'HU', name: 'Hungary (HU)', rate: 9.50 },
+      { code: 'AT', name: 'Austria (AT)', rate: 10.00 },
+      { code: 'SI', name: 'Slovenia (SI)', rate: 10.00 },
+      { code: 'NL', name: 'Netherlands (NL)', rate: 10.50 },
+      { code: 'BG', name: 'Bulgaria (BG)', rate: 10.50 },
+      { code: 'BE', name: 'Belgium (BE)', rate: 11.00 },
+      { code: 'DK', name: 'Denmark (DK)', rate: 11.00 },
+      { code: 'LU', name: 'Luxembourg (LU)', rate: 12.00 },
+      { code: 'RO', name: 'Romania (RO)', rate: 12.00 },
+      { code: 'ES', name: 'Spain (ES)', rate: 13.00 },
+      { code: 'PT', name: 'Portugal (PT)', rate: 14.00 },
+      { code: 'IT', name: 'Italy (IT)', rate: 14.00 },
+      { code: 'FR', name: 'France (FR)', rate: 18.00 },
+      { code: 'FI', name: 'Finland (FI)', rate: 20.00 },
+      { code: 'PL', name: 'Poland (PL)', rate: 3.00 }
+    ];
+
+    const I18N = {
+      pl: {
+        nav_order: 'Zamów',
+        hero_badge: 'TPU 95A • Antypoślizgowe • Druk 3D',
+        hero_title: 'Pewny chwyt pod stopą.<br><span>Zero ślizgania.</span>',
+        hero_lead: 'Precyzyjnie dopasowane nakładki na pedały MOZA z elastycznego TPU 95A. Zakładasz w 5 sekund jak etui na telefon — bez kleju i bez śrub.',
+        hero_cta: 'Wybierz wzór i zamów',
+        hero_cta2: 'Zobacz wzory',
+        pat_title: '1. Wybierz wzór bieżnika',
+        pat_sub: 'Kliknij wzór, który chcesz zamówić. Wszystkie mają ten sam sprawdzony profil montażowy.',
+        ord_title: '2. Konfiguracja i zamówienie',
+        ord_sub: 'Wybierz komplet i przejdź do zamówienia na Allegro Lokalnie.',
+        set_heading: 'Wybierz komplet',
+        set2_title: '2 sztuki',
+        set2_sub: 'Gaz + Hamulec',
+        set3_title: '3 sztuki',
+        set3_sub: 'Gaz + Hamulec + Sprzęgło',
+        sum_pattern: 'Wybrany wzór:',
+        sum_set: 'Zestaw:',
+        sum_total: 'Razem:',
+        compat_warn: '<strong>Uwaga:</strong> Nakładki pasują do <strong>SR-P Lite (R3/R5), SR-P2 Lite (R5 Pro) oraz SR-P2 Load Cell</strong>. <u>Nie pasują</u> do 1. generacji MOZA SR-P Load Cell.',
+        spec_title: 'Dlaczego TPU 95A?',
+        spec_sub: 'Zaprojektowane pod realne katowanie na torze i w drifcie.',
+        spec_1: '<strong>Materiał TPU 95A:</strong> elastyczny, odporny na ścieranie i przyczepny zarówno w skarpetkach, jak i w butach do jazdy.',
+        spec_2: '<strong>Montaż bez narzędzi:</strong> pełny kołnierz trzyma nakładkę jak etui na telefon — zero kleju, zero śrub.',
+        spec_3: '<strong>Teksturowany front:</strong> świetna przyczepność i czyste, motorsportowe wykończenie.',
+        spec_4: '<strong>Kolor:</strong> uniwersalny czarny mat.',
+        copied: 'Skopiowano!'
+      },
+      en: {
+        nav_order: 'Order',
+        hero_badge: 'TPU 95A • Anti-Slip • 3D Printed',
+        hero_title: 'Locked-in pedal grip.<br><span>Zero slip.</span>',
+        hero_lead: 'Precision-fit TPU 95A covers for MOZA pedals. Snap them on in 5 seconds like a phone case — no glue, no screws.',
+        hero_cta: 'Choose pattern & order',
+        hero_cta2: 'See patterns',
+        pat_title: '1. Choose your tread pattern',
+        pat_sub: 'Click the pattern you want to order. All share the same proven snap-on fit.',
+        ord_title: '2. Configure & Order',
+        ord_sub: 'Pick your set, enter your GLS ParcelShop, and complete payment.',
+        set_heading: 'Choose set',
+        set2_title: '2 pcs',
+        set2_sub: 'Throttle + Brake',
+        set3_title: '3 pcs',
+        set3_sub: 'Throttle + Brake + Clutch',
+        sum_pattern: 'Pattern:',
+        sum_set: 'Set:',
+        sum_total: 'Total:',
+        compat_warn: '<strong>Note:</strong> Fits <strong>MOZA SR-P Lite (R3/R5), SR-P2 Lite (R5 Pro) & SR-P2 Load Cell</strong>. Does <u>NOT</u> fit 1st-gen MOZA SR-P Load Cell.',
+        spec_title: 'Why TPU 95A?',
+        spec_sub: 'Built for consistent grip in racing and drifting.',
+        spec_1: '<strong>TPU 95A material:</strong> flexible, abrasion-resistant, great grip in socks or racing shoes.',
+        spec_2: '<strong>Tool-free install:</strong> full wrap-around lip grips like a phone case — no glue, no screws.',
+        spec_3: '<strong>Textured surface:</strong> crisp traction and clean motorsport finish.',
+        spec_4: '<strong>Color:</strong> stealth matte black.',
+        copied: 'Copied!'
+      }
+    };
+
+    let state = {
+      lang: 'pl',
+      pattern: 'Honeycomb',
+      qty: 2
+    };
+
+    function formatPLN(val) {
+      return val.toFixed(2).replace('.', ',') + ' zł';
+    }
+
+    function formatEUR(val) {
+      return val.toFixed(2) + ' €';
+    }
+
+    function populateCountries() {
+      const sel = document.getElementById('en-country');
+      sel.innerHTML = GLS_COUNTRIES.map(c =>
+        `<option value="${c.code}">${c.name} — ${formatEUR(c.rate)}</option>`
+      ).join('');
+    }
+
+    function getSelectedCountry() {
+      const code = document.getElementById('en-country').value || 'DE';
+      return GLS_COUNTRIES.find(c => c.code === code) || GLS_COUNTRIES[0];
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-pl').classList.toggle('active', lang === 'pl');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      document.getElementById('checkout-pl').classList.toggle('hidden', lang !== 'pl');
+      document.getElementById('checkout-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('sum-shipping-row').style.display = lang === 'en' ? 'flex' : 'none';
+
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      updateUI();
+    }
+
+    function selectPattern(name) {
+      state.pattern = name;
+      document.querySelectorAll('.pattern-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.pattern === name);
+      });
+      updateUI();
+    }
+
+    function selectSet(qty) {
+      state.qty = qty;
+      document.getElementById('opt-2').classList.toggle('selected', qty === 2);
+      document.getElementById('opt-3').classList.toggle('selected', qty === 3);
+      updateUI();
+    }
+
+    function buildEnSummary() {
+      const name = document.getElementById('en-name').value.trim() || '[Full Name]';
+      const email = document.getElementById('en-email').value.trim() || '[Email]';
+      const country = getSelectedCountry();
+      const parcelshop = document.getElementById('en-parcelshop').value.trim() || '[GLS ParcelShop code/address]';
+      const itemPrice = CONFIG.PRICES_EUR[state.qty];
+      const total = itemPrice + country.rate;
+
+      return [
+        `HexTread3D Order`,
+        `Pattern: ${state.pattern}`,
+        `Set: ${state.qty} pcs (${state.qty === 2 ? 'Throttle + Brake' : 'Throttle + Brake + Clutch'})`,
+        `Product: ${formatEUR(itemPrice)}`,
+        `Shipping (GLS ParcelShop XS - ${country.code}): ${formatEUR(country.rate)}`,
+        `TOTAL: ${formatEUR(total)}`,
+        `---`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Country: ${country.name}`,
+        `GLS ParcelShop: ${parcelshop}`
+      ].join('\n');
+    }
+
+    function updateUI() {
+      document.getElementById('sum-pattern').textContent = state.pattern;
+
+      if (state.lang === 'pl') {
+        document.getElementById('price-2').textContent = formatPLN(CONFIG.PRICES_PLN[2]);
+        document.getElementById('price-3').textContent = formatPLN(CONFIG.PRICES_PLN[3]);
+        document.getElementById('sum-set').textContent = state.qty === 2 ? '2 sztuki (Gaz + Hamulec)' : '3 sztuki (Gaz + Hamulec + Sprzęgło)';
+        document.getElementById('sum-total').textContent = formatPLN(CONFIG.PRICES_PLN[state.qty]);
+
+        document.getElementById('pl-msg').textContent =
+          `Zamówienie HexTread3D | Wzór: ${state.pattern} | Zestaw: ${state.qty} szt.`;
+
+        const allegroBtn = document.getElementById('allegro-btn');
+        allegroBtn.href = state.qty === 2 ? CONFIG.ALLEGRO_2PCS : CONFIG.ALLEGRO_3PCS;
+        allegroBtn.textContent = `🛒 Kup na Allegro Lokalnie (${state.qty} szt.)`;
+      } else {
+        const country = getSelectedCountry();
+        const itemPrice = CONFIG.PRICES_EUR[state.qty];
+        const total = itemPrice + country.rate;
+
+        document.getElementById('price-2').textContent = formatEUR(CONFIG.PRICES_EUR[2]);
+        document.getElementById('price-3').textContent = formatEUR(CONFIG.PRICES_EUR[3]);
+        document.getElementById('sum-set').textContent = state.qty === 2 ? '2 pcs (Throttle + Brake)' : '3 pcs (Throttle + Brake + Clutch)';
+        document.getElementById('sum-country').textContent = country.code;
+        document.getElementById('sum-shipping').textContent = formatEUR(country.rate);
+        document.getElementById('sum-total').textContent = formatEUR(total);
+
+        document.getElementById('en-msg').textContent = buildEnSummary();
+
+        const ppAmount = total.toFixed(2);
+        document.getElementById('paypal-btn').href = `${CONFIG.PAYPAL_ME}/${ppAmount}EUR`;
+        document.getElementById('revolut-btn').href = `${CONFIG.REVOLUT_ME}`;
+      }
+    }
+
+    function sendEmailOrder() {
+      const name = document.getElementById('en-name').value.trim();
+      const email = document.getElementById('en-email').value.trim();
+      const parcelshop = document.getElementById('en-parcelshop').value.trim();
+      const err = document.getElementById('en-error');
+
+      if (!name || !email || !parcelshop) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+
+      const subject = encodeURIComponent(`HexTread3D Order - ${state.pattern} (${state.qty} pcs) - ${name}`);
+      const body = encodeURIComponent(buildEnSummary());
+      window.location.href = `mailto:${CONFIG.CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.textContent = I18N[state.lang].copied;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    }
+
+    // INIT
+    document.getElementById('year').textContent = new Date().getFullYear();
+    populateCountries();
+    const browserLang = (navigator.language || 'pl').toLowerCase();
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const initialLang = (urlLang === 'en' || urlLang === 'pl')
+      ? urlLang
+      : (browserLang.startsWith('pl') ? 'pl' : 'en');
+    setLang(initialLang);
+  </script>
+</body>
+</html>
